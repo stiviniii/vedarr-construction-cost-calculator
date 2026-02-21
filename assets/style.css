@@ -1,0 +1,173 @@
+:root {
+    /* Color Palette */
+    --vedarr-primary: #121210;
+    --vedarr-accent: #121210;
+    --vedarr-bg: #ffffff;
+    --vedarr-border: #e5e5e5;
+    --vedarr-text: #3A3A37;
+    --vedarr-text-muted: #666666;
+    --vedarr-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+
+
+    /* Fluid Typography - Headings */
+    --font-size-sm: clamp(1.28rem, 0.17vi + 1.21rem, 1.43rem);
+    --font-size-base: clamp(1.6rem, 0.34vi + 1.46rem, 1.9rem);
+    --font-size-md: clamp(2rem, 0.61vi + 1.76rem, 2.53rem);
+    --font-size-lg: clamp(2.5rem, 1vi + 2.1rem, 3.38rem);
+    --font-size-xl: clamp(3.13rem, 1.56vi + 2.5rem, 4.5rem);
+    --font-size-xxl: clamp(3.91rem, 2.38vi + 2.96rem, 6rem);
+    --font-size-xxxl: clamp(4.88rem, 3.54vi + 3.47rem, 8rem);
+
+    /* Fluid Typography - Body/Small */
+    --fs-sm: clamp(0.75rem, 0.09vi + 0.73rem, 0.8rem);
+    --fs-base: clamp(0.94rem, 0.23vi + 0.88rem, 1.06rem);
+    --fs-md: clamp(1.17rem, 0.44vi + 1.06rem, 1.42rem);
+    --fs-lg: clamp(1.46rem, 0.77vi + 1.27rem, 1.89rem);
+    --fs-xl: clamp(1.83rem, 1.25vi + 1.52rem, 2.52rem);
+    --fs-xxl: clamp(2.29rem, 1.94vi + 1.8rem, 3.35rem);
+    --fs-xxxl: clamp(2.86rem, 2.93vi + 2.13rem, 4.47rem);
+
+    /* Layout Clamps */
+    --padding-clamp: clamp(1rem, 2vw, 2rem);
+}
+
+.vedarr-ccc {
+    max-width: 100%;
+    margin: 2rem 0;
+    font-family: inherit;
+    border: 1px solid var(--stone-3);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--stone-0);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+/* Tabs */
+.vedarr-ccc__tabs {
+    display: flex;
+    background: var(--stone-1);
+    border-bottom: 1px solid var(--stone-3);
+}
+
+.vedarr-ccc__tab {
+    flex: 1;
+    padding: 1.25rem 0.75rem;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: var(--fs-sm);
+    color: var(--stone-9);
+    transition: var(--vedarr-transition);
+    position: relative;
+    outline: none;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.vedarr-ccc__tab svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+    transition: var(--vedarr-transition);
+}
+
+.vedarr-ccc__tab:hover {
+    color: var(--stone-12);
+    background: rgba(0, 0, 0, 0.02);
+}
+
+.vedarr-ccc__tab.is-active {
+    color: var(--stone-12);
+    background: var(--vedarr-bg);
+}
+
+.vedarr-ccc__tab.is-active svg {
+    fill: var(--stone-12);
+}
+
+.vedarr-ccc__tab.is-active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--stone-12);
+}
+
+/* Table */
+.vedarr-ccc__content {
+    padding: var(--padding-clamp);
+    background: var(--vedarr-bg);
+}
+
+.vedarr-ccc__table {
+    display: grid;
+    gap: 0;
+}
+
+.vedarr-ccc__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--stone-2);
+}
+
+.vedarr-ccc__row:last-of-type {
+    border-bottom: 1px solid var(--stone-12);
+}
+
+.vedarr-ccc__label {
+    color: var(--stone-9);
+    font-size: var(--fs-base);
+}
+
+.vedarr-ccc__value {
+    font-weight: 500;
+    color: var(--stone-12);
+    font-size: var(--fs-base);
+}
+
+/* Total */
+.vedarr-ccc__total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.5rem;
+    margin-top: 0.5rem;
+}
+
+.vedarr-ccc__total .vedarr-ccc__label {
+    font-weight: 700;
+    color: var(--stone-12);
+    font-size: var(--fs-md);
+    text-transform: uppercase;
+}
+
+.vedarr-ccc__total .vedarr-ccc__value {
+    color: var(--stone-12);
+    font-weight: 800;
+    font-size: var(--fs-md);
+}
+
+@media (max-width: 480px) {
+    .vedarr-ccc__tab {
+        padding: 1rem 0.25rem;
+    }
+
+    .vedarr-ccc__tab span {
+        font-size: 0.75rem;
+    }
+
+    .vedarr-ccc__tab svg {
+        width: 20px;
+        height: 20px;
+    }
+}

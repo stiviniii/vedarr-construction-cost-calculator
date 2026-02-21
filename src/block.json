@@ -1,0 +1,65 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "vedarr/construction-cost-calculator",
+    "version": "1.0.0",
+    "title": "Vedarr Construction Cost Calculator",
+    "category": "woocommerce",
+    "icon": "calculator",
+    "description": "Calculates construction costs based on product area and tier multipliers.",
+    "supports": {
+        "html": false,
+        "multiple": false
+    },
+    "textdomain": "vedarr-ccc",
+    "editorScript": "file:./index.js",
+    "attributes": {
+        "areaField": {
+            "type": "string",
+            "default": "area"
+        },
+        "basicMultipliers": {
+            "type": "object",
+            "default": {
+                "substructure": 75,
+                "superstructure": 39,
+                "roof": 45,
+                "doors": 18,
+                "windows": 15,
+                "finishes": 63,
+                "decorations": 12,
+                "plumbing": 15,
+                "electrical": 18
+            }
+        },
+        "standardMultipliers": {
+            "type": "object",
+            "default": {
+                "substructure": 87,
+                "superstructure": 45.5,
+                "roof": 52.5,
+                "doors": 27,
+                "windows": 22.5,
+                "finishes": 94.5,
+                "decorations": 18,
+                "plumbing": 22.5,
+                "electrical": 27
+            }
+        },
+        "luxuryMultipliers": {
+            "type": "object",
+            "default": {
+                "substructure": 100,
+                "superstructure": 52.5,
+                "roof": 60,
+                "doors": 36,
+                "windows": 30,
+                "finishes": 126,
+                "decorations": 24,
+                "plumbing": 30,
+                "electrical": 36
+            }
+        }
+    },
+    "example": {}
+}

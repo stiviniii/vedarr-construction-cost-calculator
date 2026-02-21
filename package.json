@@ -1,0 +1,19 @@
+{
+    "name": "vedarr-construction-calculator",
+    "version": "1.0.0",
+    "description": "Construction Cost Calculator for WooCommerce Products",
+    "author": "Vedarr",
+    "license": "GPL-2.0-or-later",
+    "main": "build/index.js",
+    "scripts": {
+        "build": "wp-scripts build",
+        "format": "wp-scripts format",
+        "lint:js": "wp-scripts lint-js",
+        "lint:pkg-json": "wp-scripts lint-pkg-json",
+        "packages-update": "wp-scripts packages-update",
+        "start": "wp-scripts start"
+    },
+    "devDependencies": {
+        "@wordpress/scripts": "^26.0.0"
+    }
+}

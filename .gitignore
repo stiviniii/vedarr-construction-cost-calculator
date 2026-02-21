@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+.npm
+npm-debug.log*
+
+# Build Directory
+# Note: In some workflows, the build folder is committed for distribution.
+# Remove the line below if you want the compiled code in your repository.
+# build/
+
+# WordPress & System files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
+
+# Local configuration
+.env
+.env.local
