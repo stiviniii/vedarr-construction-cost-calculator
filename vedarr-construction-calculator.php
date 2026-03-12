@@ -115,6 +115,27 @@ function vedarr_ccc_render_callback( $attributes, $content, $block ) {
 		);
 	}
 
+	// Check if user is restricted (subscriber or not logged in)
+	$is_logged_in = is_user_logged_in();
+	$is_restricted = ! $is_logged_in || in_array( 'subscriber', (array) wp_get_current_user()->roles );
+	
+	// Get WASM subscription product ID and generate upgrade URL
+	$wasm_settings = get_option( 'wasm_settings' );
+	$premium_product_id = isset( $wasm_settings['product_id'] ) ? $wasm_settings['product_id'] : 0;
+	$upgrade_url = $premium_product_id ? home_url( '/checkout/?add-to-cart=' . $premium_product_id ) : '#';
+	
+	// WooCommerce My Account URL for login
+	$login_url = class_exists( 'WooCommerce' ) ? get_permalink( get_option('woocommerce_myaccount_page_id') ) : wp_login_url( get_permalink() );
+
+	// Prepare additional config for JS
+	$config = array(
+		'data'          => $data,
+		'is_restricted' => $is_restricted,
+		'upgrade_url'   => $upgrade_url,
+		'login_url'     => $login_url,
+		'is_logged_in'  => $is_logged_in,
+	);
+
 	// Enqueue frontend assets
 	wp_enqueue_style(
 		'vedarr-ccc-style',
@@ -135,7 +156,7 @@ function vedarr_ccc_render_callback( $attributes, $content, $block ) {
 	$calculator_id = uniqid( 'vedarr_ccc_' );
 	wp_add_inline_script(
 		'vedarr-ccc-calculator',
-		'window.' . $calculator_id . ' = ' . wp_json_encode( $data ) . ';',
+		'window.' . $calculator_id . ' = ' . wp_json_encode( $config ) . ';',
 		'before'
 	);
 

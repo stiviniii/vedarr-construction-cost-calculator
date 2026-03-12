@@ -4,16 +4,23 @@
  *
  * @var array $data           Pre-calculated tier data.
  * @var string $calculator_id Unique ID for the data object.
+ * @var bool $is_restricted   Whether the user is restricted (subscriber or guest).
+ * @var string $upgrade_url   URL to the premium subscription checkout.
+ * @var string $login_url     URL to the login page.
+ * @var bool $is_logged_in    Whether the user is currently logged in.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+// Default initial tier is Standard
+$initial_tier = 'standard';
 ?>
 
 <div class="vedarr-ccc" data-calculator="<?php echo esc_attr( $calculator_id ); ?>">
 	<div class="vedarr-ccc__tabs" role="tablist">
-		<button class="vedarr-ccc__tab" data-tier="basic" role="tab" aria-selected="false" aria-pressed="false" aria-controls="panel-basic">
+		<button class="vedarr-ccc__tab <?php echo ( $initial_tier === 'basic' ) ? 'is-active' : ''; ?>" data-tier="basic" role="tab" aria-selected="<?php echo ( $initial_tier === 'basic' ) ? 'true' : 'false'; ?>" aria-pressed="<?php echo ( $initial_tier === 'basic' ) ? 'true' : 'false'; ?>" aria-controls="panel-basic">
 			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 328.94 308.35">
 				<path d="M134.37,308.35H44.35v-3.45c0-44.89-.02-89.77.09-134.66,0-1.75.8-3.97,2.01-5.18,38.55-38.72,77.19-77.34,115.82-115.98.6-.6,1.26-1.16,2.08-1.91,1,.91,1.93,1.69,2.79,2.55,38.19,38.19,76.37,76.4,114.61,114.53,1.93,1.92,2.72,3.79,2.71,6.52-.08,44.51-.06,89.02-.06,133.53v3.97h-90.01c0-1.49,0-2.94,0-4.4,0-32.38.07-64.77-.04-97.15-.06-16.94-13.29-30.17-29.86-30.22-16.74-.05-30.04,13.26-30.08,30.37-.09,32.26-.03,64.52-.03,96.77,0,1.48,0,2.96,0,4.7Z"/>
 				<path d="M15.28,180.25c-5.72-5.92-10.63-11.01-15.28-15.83C54.65,109.76,109.66,54.75,164.4,0c54.72,54.73,109.73,109.75,164.54,164.57-4.73,4.74-9.72,9.73-15.57,15.58-.67-1.02-1.31-2.45-2.35-3.49-46.63-46.7-93.3-93.37-139.97-140.04-5.65-5.65-7.69-5.67-13.27-.08-46.66,46.67-93.33,93.34-139.97,140.04-1.04,1.04-1.71,2.45-2.54,3.67Z"/>
@@ -21,7 +28,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			</svg>
 			<span>Basic</span>
 		</button>
-		<button class="vedarr-ccc__tab is-active" data-tier="standard" role="tab" aria-selected="true" aria-pressed="true" aria-controls="panel-standard">
+		<button class="vedarr-ccc__tab <?php echo ( $initial_tier === 'standard' ) ? 'is-active' : ''; ?>" data-tier="standard" role="tab" aria-selected="<?php echo ( $initial_tier === 'standard' ) ? 'true' : 'false'; ?>" aria-pressed="<?php echo ( $initial_tier === 'standard' ) ? 'true' : 'false'; ?>" aria-controls="panel-standard">
 			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336.07 323.94">
 				<path d="M168.06,61.31c12.6,9.15,25.12,18.24,37.64,27.33,28.49,20.72,57,41.42,85.42,62.24,1.37,1,2.77,3.06,2.78,4.64.14,55.37.12,110.73.11,166.1,0,.6-.07,1.21-.12,2.03h-23.88v-4.54c0-43.49,0-86.99,0-130.48,0-7.12-1.68-8.78-8.85-8.78-26.25,0-52.5,0-78.75,0-6.64,0-8.42,1.79-8.42,8.44,0,43.49,0,86.99,0,130.48v4.79H42.12c-.05-1.07-.16-2.27-.16-3.46,0-54.62,0-109.23-.04-163.85,0-2.12.34-3.64,2.27-5.04,40.57-29.4,81.07-58.88,121.59-88.34.69-.51,1.41-.98,2.28-1.57ZM65.96,227.49c0,13.5-.01,27,0,40.5,0,5.88,1.99,7.87,7.87,7.87,22.75.01,45.51.01,68.26,0,5.87,0,7.87-2,7.88-7.88.01-26.75.01-53.5,0-80.26,0-5.88-2-7.86-7.88-7.87-22.75-.01-45.51-.01-68.26,0-5.89,0-7.86,1.98-7.87,7.87-.02,13.25,0,26.5,0,39.75Z"/>
 				<path d="M186.25,192.03h71.57v131.55h-71.57v-131.55ZM209.97,252.03c.1-3.2-2.49-6-5.71-6.15-3.2-.15-6.04,2.41-6.23,5.62-.2,3.36,2.52,6.29,5.89,6.33,3.21.04,5.96-2.59,6.06-5.81Z"/>
@@ -38,7 +45,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			</svg>
 			<span>Standard</span>
 		</button>
-		<button class="vedarr-ccc__tab" data-tier="luxury" role="tab" aria-selected="false" aria-pressed="false" aria-controls="panel-luxury">
+		<button class="vedarr-ccc__tab <?php echo ( $initial_tier === 'luxury' ) ? 'is-active' : ''; ?>" data-tier="luxury" role="tab" aria-selected="<?php echo ( $initial_tier === 'luxury' ) ? 'true' : 'false'; ?>" aria-pressed="<?php echo ( $initial_tier === 'luxury' ) ? 'true' : 'false'; ?>" aria-controls="panel-luxury">
 			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 361.38 344.94">
 				<path d="M35.5,344.94V97.91c-9.84,3.27-19.14,6.36-28.83,9.57-2.22-6.62-4.39-13.05-6.67-19.86C87.21,58.41,174.14,29.29,261.57,0c2.2,6.51,4.36,12.93,6.68,19.83-6.49,2.2-12.6,4.65-18.92,6.28-4.33,1.11-5.43,3.11-5.4,7.47.19,38.88.11,77.75.11,116.63v5.09h-24.07v-67.28h-49.78v67.56c-5.1,0-9.7-.01-14.29,0-9.73.03-13.44,3.69-13.44,13.31,0,57.13,0,114.26,0,171.39,0,1.47,0,2.95,0,4.66H35.5ZM72.66,297.8h49.28v-167.22h-49.28v167.22Z"/>
 				<path d="M153.24,166.4h208.13v178.5h-33.17v-115.33h-70.75v115.29h-104.21v-178.46ZM181.5,247.5h44.15v-44.15h-44.15v44.15Z"/>
@@ -47,21 +54,41 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</button>
 	</div>
 
-	<div class="vedarr-ccc__content">
-		<div class="vedarr-ccc__table" id="vedarr-table-<?php echo esc_attr( $calculator_id ); ?>">
-			<?php 
-			// Standard is active by default
-			foreach ( $data['standard']['items'] as $item ) : ?>
-				<div class="vedarr-ccc__row">
-					<span class="vedarr-ccc__label"><?php echo esc_html( $item['label'] ); ?></span>
-					<span class="vedarr-ccc__value"><?php echo wp_kses_post( $item['formatted'] ); ?></span>
+	<div class="vedarr-ccc__content-wrapper">
+		<div class="vedarr-ccc__content <?php echo $is_restricted ? 'is-blurred' : ''; ?>">
+			<div class="vedarr-ccc__table" id="vedarr-table-<?php echo esc_attr( $calculator_id ); ?>">
+				<div class="vedarr-ccc__header">
+					<span class="vedarr-ccc__header-label">Item</span>
+					<span class="vedarr-ccc__header-value">Cost</span>
 				</div>
-			<?php endforeach; ?>
-			
-			<div class="vedarr-ccc__total">
-				<span class="vedarr-ccc__label">TOTAL</span>
-				<span class="vedarr-ccc__value"><?php echo wp_kses_post( $data['standard']['formatted_total'] ); ?></span>
+				<?php 
+				$tier_to_render = $initial_tier;
+				foreach ( $data[$tier_to_render]['items'] as $item ) : ?>
+					<div class="vedarr-ccc__row">
+						<span class="vedarr-ccc__label"><?php echo esc_html( $item['label'] ); ?></span>
+						<span class="vedarr-ccc__value"><?php echo wp_kses_post( $item['formatted'] ); ?></span>
+					</div>
+				<?php endforeach; ?>
+				
+				<div class="vedarr-ccc__total">
+					<span class="vedarr-ccc__label">TOTAL</span>
+					<span class="vedarr-ccc__value"><?php echo wp_kses_post( $data[$tier_to_render]['formatted_total'] ); ?></span>
+				</div>
 			</div>
 		</div>
+
+		<?php if ( $is_restricted ) : ?>
+			<div class="vedarr-ccc__overlay" style="display: flex;">
+				<div class="vedarr-ccc__message">
+					<p>To view this login to your premium account or upgrade your account to premium.</p>
+					<div class="vedarr-ccc__actions">
+						<?php if ( ! $is_logged_in ) : ?>
+							<a href="<?php echo esc_url( $login_url ); ?>" class="vedarr-ccc__button">Login</a>
+						<?php endif; ?>
+						<a href="<?php echo esc_url( $upgrade_url ); ?>" class="vedarr-ccc__button vedarr-ccc__button--primary">Upgrade</a>
+					</div>
+				</div>
+			</div>
+		<?php endif; ?>
 	</div>
 </div>
