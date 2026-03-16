@@ -19,6 +19,12 @@ $initial_tier = 'standard';
 ?>
 
 <div class="vedarr-ccc" data-calculator="<?php echo esc_attr( $calculator_id ); ?>">
+	<?php if ( $is_manual_area ) : ?>
+		<div class="vedarr-ccc__manual-area">
+			<label>Enter your home area here</label>
+			<input type="number" class="vedarr-ccc__area-input" min="0" placeholder="Area" value="<?php echo esc_attr( $area ); ?>">
+		</div>
+	<?php endif; ?>
 	<div class="vedarr-ccc__tabs" role="tablist">
 		<button class="vedarr-ccc__tab <?php echo ( $initial_tier === 'basic' ) ? 'is-active' : ''; ?>" data-tier="basic" role="tab" aria-selected="<?php echo ( $initial_tier === 'basic' ) ? 'true' : 'false'; ?>" aria-pressed="<?php echo ( $initial_tier === 'basic' ) ? 'true' : 'false'; ?>" aria-controls="panel-basic">
 			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 328.94 308.35">

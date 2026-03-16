@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Vedarr Construction Cost Calculator
  * Description:       A modern dynamic Gutenberg block for calculating construction costs for WooCommerce products using ACF.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Author:            Vedarr
  * Text Domain:       vedarr-ccc
  * Requires at least: 6.0
@@ -30,7 +30,7 @@ add_action( 'init', 'vedarr_ccc_register_block' );
  * Render callback for the dynamic block.
  */
 function vedarr_ccc_render_callback( $attributes, $content, $block ) {
-	if ( ! is_product() ) {
+	if ( ! is_singular() ) {
 		return '';
 	}
 
@@ -46,11 +46,10 @@ function vedarr_ccc_render_callback( $attributes, $content, $block ) {
 	$raw_area   = get_field( $area_field, $product_id );
 	$area       = $clean_number( $raw_area );
 
+	$is_manual_area = false;
 	if ( $area <= 0 ) {
-		if ( current_user_can( 'manage_options' ) ) {
-			return '<div style="border:1px dashed red; padding:10px; background:#fff; color:#d63638;">Vedarr Calculator: Area field "' . esc_html($area_field) . '" is empty or zero for this product. Calculation aborted.</div>';
-		}
-		return '';
+		$area = 180;
+		$is_manual_area = true;
 	}
 
 	// Tiers and fields configuration
@@ -93,9 +92,10 @@ function vedarr_ccc_render_callback( $attributes, $content, $block ) {
 			$cost = $area * $multiplier;
 			
 			$tier_data[] = array(
-				'label'     => $label,
-				'cost'      => $cost,
-				'formatted' => wc_price( $cost ),
+				'label'      => $label,
+				'cost'       => $cost,
+				'formatted'  => wc_price( $cost ),
+				'multiplier' => $multiplier,
 			);
 			$tier_total += $cost;
 
@@ -129,11 +129,14 @@ function vedarr_ccc_render_callback( $attributes, $content, $block ) {
 
 	// Prepare additional config for JS
 	$config = array(
-		'data'          => $data,
-		'is_restricted' => $is_restricted,
-		'upgrade_url'   => $upgrade_url,
-		'login_url'     => $login_url,
-		'is_logged_in'  => $is_logged_in,
+		'data'            => $data,
+		'is_restricted'   => $is_restricted,
+		'upgrade_url'     => $upgrade_url,
+		'login_url'       => $login_url,
+		'is_logged_in'    => $is_logged_in,
+		'is_manual_area'  => $is_manual_area,
+		'area'            => $area,
+		'currency_symbol' => get_woocommerce_currency_symbol(),
 	);
 
 	// Enqueue frontend assets

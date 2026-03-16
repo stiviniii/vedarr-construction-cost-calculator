@@ -13,7 +13,9 @@ The **Vedarr Construction Cost Calculator** provides an interactive way for cust
 ## ✨ Features
 
 - **Dynamic Calculations:** Real-time cost updates as users switch quality tiers.
+- **Manual Area Fallback:** If the ACF 'area' field is missing, a frontend input allows users to enter their own area, with real-time recalculation.
 - **ACF Integration:** Pulls the primary house area from a configurable Advanced Custom Fields (ACF) field.
+- **Cross-Page Support:** Works on WooCommerce products, regular WordPress Pages, and Posts.
 - **Smart Multipliers:** 
   - Manage global defaults in the Gutenberg block settings.
   - Override specific items (e.g., Roof, Plumbing) per-product using ACF fields.
@@ -21,13 +23,13 @@ The **Vedarr Construction Cost Calculator** provides an interactive way for cust
   - Fluid typography using CSS `clamp()` for perfect display on any device.
   - Custom "Stone" color palette for a sophisticated architectural aesthetic.
   - SVG house icons for each construction tier.
-- **Performance Optimized:** Calculations are handled server-side during initial load and passed to a lightweight JS frontend for instant switching (no page reloads).
-- **Admin Debug Mode:** Access detailed calculation logic by adding `?debug_ccc=1` to the product URL (for admins only).
+- **Interactive Recalculation:** JavaScript-driven updates for manual area changes without page reloads.
+- **Admin Debug Mode:** Access detailed calculation logic by adding `?debug_ccc=1` to the URL (for admins only).
 
 ## 🧮 How It Works
 
 ### 1. The Input
-The plugin checks the current WooCommerce product for an ACF field (default slug: `area`). 
+The plugin checks the current WooCommerce product or page for an ACF field (default slug: `area`). If the field is missing or empty, it displays a manual input field on the frontend (defaulting to 180).
 
 ### 2. The Multipliers
 Costs per unit area are defined for 9 categories across 3 tiers:

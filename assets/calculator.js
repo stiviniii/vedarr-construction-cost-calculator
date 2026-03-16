@@ -8,9 +8,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const data = config.data;
         const isRestricted = config.is_restricted;
+        let currentArea = config.area || 0;
+        let currentTier = 'standard';
 
         const tabs = calc.querySelectorAll('.vedarr-ccc__tab');
         const table = calc.querySelector('.vedarr-ccc__table');
+        const areaInput = calc.querySelector('.vedarr-ccc__area-input');
         const content = calc.querySelector('.vedarr-ccc__content');
         const overlay = calc.querySelector('.vedarr-ccc__overlay');
         const contentWrapper = calc.querySelector('.vedarr-ccc__content-wrapper');
@@ -25,10 +28,40 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
+        if (areaInput) {
+            areaInput.addEventListener('input', (e) => {
+                currentArea = parseFloat(e.target.value) || 0;
+                recalculate();
+                updateTable(table, data[currentTier]);
+            });
+        }
+
+        function recalculate() {
+            Object.keys(data).forEach(tierKey => {
+                let tierTotal = 0;
+                data[tierKey].items.forEach(item => {
+                    item.cost = currentArea * (item.multiplier || 0);
+                    item.formatted = formatPrice(item.cost);
+                    tierTotal += item.cost;
+                });
+                data[tierKey].total = tierTotal;
+                data[tierKey].formatted_total = formatPrice(tierTotal);
+            });
+        }
+
+        function formatPrice(amount) {
+            const formatted = new Intl.NumberFormat('en-US', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(amount);
+            return `<span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">${config.currency_symbol}</span>${formatted}</bdi></span>`;
+        }
+
         tabs.forEach(tab => {
             tab.addEventListener('click', (e) => {
                 e.preventDefault();
                 const tier = tab.getAttribute('data-tier');
+                currentTier = tier;
 
                 // Update tabs state
                 tabs.forEach(t => {
